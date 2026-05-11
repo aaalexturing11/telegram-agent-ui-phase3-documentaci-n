@@ -1,0 +1,43 @@
+---
+sidebar_position: 1
+---
+
+# Telegram Agent UI · Fase 3
+
+Ejemplo didáctico: **un mismo backend Spring Boot** sirve:
+
+- un **bot de Telegram** (long polling),
+- una **UI web** para tareas,
+- un **chat web** que usa el mismo `AgentOrchestrator`.
+
+:::tip Objetivo pedagógico
+
+Mostrar cómo un orquestador puede atender **varios canales** sin duplicar la lógica de negocio.
+
+:::
+
+En esta guía vas a **configurar**, **arrancar la API** y **probar la interfaz**. La última página explica cómo funciona **esta documentación** (Docusaurus).
+
+Para **componentes dentro del backend** (vista C4 nivel 3), sigue la página **[Vista de componentes](./arquitectura-componentes)**.
+
+## Vista rápida (multicanal)
+
+Diagrama resumido; el detalle interno está en la página de arquitectura.
+
+```mermaid
+flowchart TB
+  subgraph Entrada["Canales"]
+    TG["Usuario Telegram"]
+    BR["Navegador"]
+  end
+  subgraph App["Spring Boot"]
+    BOT["TelegramAgentBot"]
+    REST["REST /api/tasks · /api/assistant/chat"]
+    ORQ["AgentOrchestrator"]
+    WS["ProjectWorkspaceService"]
+  end
+  TG --> BOT --> ORQ
+  BR --> REST --> ORQ
+  ORQ --> WS
+```
+

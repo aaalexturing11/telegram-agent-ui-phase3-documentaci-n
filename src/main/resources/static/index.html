@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor · Fase 3</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">Gestor de tareas</h1>
+    <p class="site-lede">Misma lógica que el bot de Telegram: tareas por aquí, preguntas por el chat.</p>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2 class="card-heading">Tareas</h2>
+      <p class="card-note">Demo en memoria.</p>
+
+      <form id="task-form" class="task-form">
+        <input id="title" type="text" placeholder="Título" required>
+        <input id="assignee" type="text" placeholder="Responsable">
+        <input id="storyPoints" type="number" min="1" placeholder="Story points">
+        <input id="sprintName" type="text" placeholder="Sprint">
+        <button type="submit" class="btn btn--solid">Crear tarea</button>
+      </form>
+
+      <div class="task-toolbar">
+        <button id="refresh-tasks" type="button" class="btn btn--quiet">Actualizar lista</button>
+      </div>
+
+      <div id="task-list" class="task-list"></div>
+    </section>
+
+    <section class="card chat-panel">
+      <h2 class="card-heading">Asistente</h2>
+      <p class="card-note">Consultas sobre sprint, equipo o tareas.</p>
+
+      <div id="chat-messages" class="chat-messages"></div>
+
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" placeholder="Escribe aquí…" required>
+        <button type="submit" class="btn btn--solid">Enviar</button>
+      </form>
+
+      <div class="chat-hints">
+        <span class="hints-label">Ejemplos:</span>
+        <button type="button" class="hint" data-message="que tareas tiene ana">que tareas tiene ana</button>
+        <button type="button" class="hint" data-message="como va el sprint actual">sprint actual</button>
+        <button type="button" class="hint" data-message="quien tiene mas carga">carga del equipo</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

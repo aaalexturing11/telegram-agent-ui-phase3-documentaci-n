@@ -1,0 +1,7 @@
+# Configuracion local con credenciales (plantilla: application.properties.example)
+src/main/resources/application.properties
+
+target/
+.idea/
+*.iml
+.DS_Store
